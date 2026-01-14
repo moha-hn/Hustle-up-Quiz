@@ -1,0 +1,236 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Qualification — Revenus</title>
+
+<style>
+:root {
+  --bg: #020617;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #f97316;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 520px;
+  width: 100%;
+  padding: 24px;
+}
+
+/* minimalist logo */
+.logo {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.logo img {
+  height: 46px;
+}
+
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.04)
+  );
+  border-radius: 18px;
+  padding: 36px;
+  backdrop-filter: blur(14px);
+  position: relative;
+
+  box-shadow:
+    0 0 0 1px rgba(249,115,22,0.35),
+    0 0 45px rgba(249,115,22,0.45),
+    0 0 120px rgba(249,115,22,0.25),
+    0 30px 80px rgba(0,0,0,0.65);
+}
+
+
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* OPTIONS */
+
+.options {
+  display: grid;
+  gap: 14px;
+}
+
+.option {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option:hover {
+  border-color: rgba(249,115,22,0.6);
+  box-shadow: 0 0 20px rgba(249,115,22,0.25);
+}
+
+.option input {
+  display: none;
+}
+
+.option span {
+  font-size: 15px;
+}
+
+.option input:checked + span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(249,115,22,0.08);
+}
+
+/* FOOTER BUTTONS */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+button {
+  flex: 1;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-prev {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--text);
+}
+
+.btn-prev:hover {
+  border-color: rgba(255,255,255,0.5);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border: none;
+  color: #000;
+  box-shadow:
+    0 10px 30px rgba(249,115,22,0.35);
+}
+
+.btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 25px rgba(249,115,22,0.75),
+    0 18px 45px rgba(249,115,22,0.55);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGO (minimalist) -->
+  <div class="logo">
+    <img src="{% static 'images/logo-hustleup.png' %}" alt="HustleUp">
+  </div>
+
+  <div class="card">
+
+    <h1>Quel est l’ordre de grandeur de votre chiffre d’affaires annuel&nbsp;?</h1>
+    <div class="subtitle">Une estimation suffit.</div>
+
+    <div class="options">
+      <label class="option">
+        <input type="radio" name="rev" value="<100k">
+        <span>Moins de 100&nbsp;k$</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="rev" value="100k-500k">
+        <span>100&nbsp;k$ à 500&nbsp;k$</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="rev" value="500k-2M">
+        <span>500&nbsp;k$ à 2&nbsp;M$</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="rev" value="2M+">
+        <span>Plus de 2&nbsp;M$</span>
+      </label>
+    </div>
+
+    <div class="footer">
+      <button class="btn-prev" id="prev">← Précédent</button>
+      <button class="btn-next" id="next">Suivant →</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("prev").addEventListener("click", () => {
+  window.location.href = "/q/step/4/";
+});
+
+document.getElementById("next").addEventListener("click", async () => {
+  const selected = document.querySelector('input[name="rev"]:checked');
+  if (!selected) {
+    alert("Veuillez sélectionner une option.");
+    return;
+  }
+
+  await fetch("/q/api/patch/", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      step: 6,
+      qualification: { revenue: selected.value }
+    })
+  });
+
+  window.location.href = "/q/step/6/";
+});
+</script>
+
+</body>
+</html>

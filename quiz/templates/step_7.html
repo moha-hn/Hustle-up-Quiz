@@ -1,0 +1,188 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résultat</title>
+
+<style>
+:root {
+  --bg: #020617;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #f97316;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 520px;
+  width: 100%;
+  padding: 24px;
+}
+
+/* minimalist logo */
+.logo {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.logo img {
+  height: 46px;
+}
+
+/* card */
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.04)
+  );
+  border-radius: 18px;
+  padding: 40px;
+  backdrop-filter: blur(14px);
+  position: relative;
+  text-align: center;
+
+  box-shadow:
+    0 0 0 1px rgba(249,115,22,0.35),
+    0 0 45px rgba(249,115,22,0.45),
+    0 0 120px rgba(249,115,22,0.25),
+    0 30px 80px rgba(0,0,0,0.65);
+
+  animation: slideFade 0.8s ease-out;
+}
+
+
+/* animations */
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(249,115,22,0.35),
+      0 0 45px rgba(249,115,22,0.45),
+      0 0 120px rgba(249,115,22,0.25),
+      0 30px 80px rgba(0,0,0,0.65);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(249,115,22,0.55),
+      0 0 70px rgba(249,115,22,0.65),
+      0 0 160px rgba(249,115,22,0.35),
+      0 30px 80px rgba(0,0,0,0.65);
+  }
+}
+
+.cheer {
+  animation: pulseGlow 3.5s ease-in-out infinite;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+/* buttons */
+
+.cta {
+  display: inline-block;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #000;
+  box-shadow: 0 12px 34px rgba(249,115,22,0.45);
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 28px rgba(249,115,22,0.8),
+    0 18px 48px rgba(249,115,22,0.6);
+}
+
+.cta-secondary {
+  color: var(--accent);
+}
+
+.cta-secondary:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    <img src="{% static 'images/logo-hustleup.png' %}" alt="HustleUp">
+  </div>
+
+  {% if payload.qualified %}
+  <!-- QUALIFIED -->
+  <div class="card cheer">
+    <h1>Parfait, on continue</h1>
+    <p>
+      Vos réponses montrent que vous êtes à un moment clé.
+      Passons maintenant au diagnostic complet.
+    </p>
+
+    <a href="/q/step/8/" class="cta cta-primary">
+      Commencer le quiz →
+    </a>
+  </div>
+
+  {% else %}
+  <!-- NOT QUALIFIED -->
+  <div class="card cheer">
+    <h1>Vous êtes sur la bonne voie</h1>
+    <p>
+      Chaque entreprise passe par cette phase.
+      La meilleure prochaine étape est de vous entourer
+      et d’accéder à des ressources concrètes.
+    </p>
+
+    <a href="https://www.skool.com/hustle-up" target="_blank" class="cta cta-primary">
+      Rejoindre la communauté
+    </a>
+
+  </div>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

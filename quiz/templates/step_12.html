@@ -1,0 +1,153 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quiz — Question 5</title>
+
+<style>
+:root {
+  --bg: #020617;
+  --accent: #f97316;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* { box-sizing:border-box; font-family:Inter,system-ui; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#020617,#000);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container { max-width:520px; width:100%; padding:24px; }
+
+.logo { text-align:center; margin-bottom:24px; }
+.logo img { height:46px; }
+
+.card {
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+  border-radius:18px;
+  padding:36px;
+  backdrop-filter:blur(14px);
+  box-shadow:
+    0 0 0 1px rgba(249,115,22,.35),
+    0 0 45px rgba(249,115,22,.45),
+    0 0 120px rgba(249,115,22,.25),
+    0 30px 80px rgba(0,0,0,.65);
+}
+
+/* progress */
+.progress {
+  width:100%;
+  height:6px;
+  background:rgba(255,255,255,.15);
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.progress-bar {
+  height:100%;
+  width:50%;
+  background:linear-gradient(90deg,#f97316,#fb923c);
+  transition:width .4s ease;
+}
+.progress-text {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+/* options */
+.options { display:grid; gap:14px; }
+.option {
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;
+  padding:16px 18px;
+  cursor:pointer;
+}
+.option input { display:none; }
+.option:has(input:checked) {
+  border-color:var(--accent);
+  background:rgba(249,115,22,.08);
+}
+
+/* footer */
+.footer { display:flex; gap:12px; margin-top:28px; }
+button {
+  flex:1;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn-prev {
+  background:transparent;
+  border:1px solid rgba(255,255,255,.25);
+  color:var(--text);
+}
+.btn-next {
+  background:linear-gradient(135deg,#f97316,#fb923c);
+  border:none;
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="logo">
+    <img src="{% static 'images/logo-hustleup.png' %}">
+  </div>
+
+  <div class="card">
+
+    <!-- PROGRESS -->
+    <div class="progress">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="progress-text">Question 5 sur 10</div>
+
+    <h1>Question placeholder</h1>
+
+    <div class="options">
+      <label class="option"><input type="radio" name="q" value="A"><span>Option A</span></label>
+      <label class="option"><input type="radio" name="q" value="B"><span>Option B</span></label>
+      <label class="option"><input type="radio" name="q" value="C"><span>Option C</span></label>
+      <label class="option"><input type="radio" name="q" value="D"><span>Option D</span></label>
+    </div>
+
+    <div class="footer">
+      <button class="btn-prev" onclick="location.href='/q/step/11/'">← Précédent</button>
+      <button class="btn-next" id="next">Suivant →</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("next").onclick = async () => {
+  const s = document.querySelector('input[name="q"]:checked');
+  if (!s) return alert("Choisissez une option.");
+
+  await fetch("/q/api/patch/", {
+    method:"PATCH",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      step: 13,
+      quiz: { q5: s.value }
+    })
+  });
+
+  location.href="/q/step/13/";
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HustleUp — Diagnostic</title>
+
+<style>
+:root {
+  --bg-dark: #0b1220;
+  --bg-gradient: radial-gradient(circle at top, #1a2a44 0%, #0b1220 60%);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-main: #ffffff;
+  --text-muted: #b8c1d1;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+}
+
+.logo {
+  text-align: center;
+  font-weight: 800;
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.04)
+  );
+  border-radius: 18px;
+  padding: 34px;
+  backdrop-filter: blur(14px);
+  position: relative;
+
+  box-shadow:
+    /* fine outline */
+    0 0 0 1px rgba(249, 115, 22, 0.35),
+
+    /* main glow */
+    0 0 45px rgba(249, 115, 22, 0.45),
+
+    /* wide soft aura */
+    0 0 120px rgba(249, 115, 22, 0.25),
+
+    /* depth */
+    0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+p.subtitle {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.field input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 15px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.checkbox input {
+  margin-top: 3px;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  color: black;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.privacy {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.privacy a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.logo {
+  position: relative;
+}
+.logo {
+  text-align: center;
+  margin-bottom:50px;
+}
+
+.logo img {
+  height: 46px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    <img src="{% static 'images/logo-hustleup.png' %}" alt="HustleUp">
+  </div>
+
+  <div class="card">
+    <h1>Recevez votre diagnostic personnalisé</h1>
+    <p class="subtitle">
+      Répondez à quelques questions rapides pour obtenir un diagnostic clair
+      et savoir exactement quoi prioriser.
+    </p>
+
+    <div class="field">
+      <label>Prénom </label>
+      <input id="first_name" placeholder="Votre prénom">
+    </div>
+
+    <div class="field">
+      <label>Email *</label>
+      <input id="email" type="email" placeholder="Votre courriel">
+    </div>
+
+    <div class="field">
+      <label>Téléphone</label>
+      <input id="phone" placeholder="Votre numéro">
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="consent_tx">
+      <span>
+        J’accepte de recevoir des messages transactionnels liés à mon compte,
+        rendez-vous ou services demandés.
+      </span>
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="consent_mk">
+      <span>
+        J’accepte de recevoir des messages marketing et promotionnels.
+      </span>
+    </div>
+
+    <div class="actions">
+      <button id="next">Suivant →</button>
+    </div>
+
+    <div class="privacy">
+      <a href="/q/privacy/" target="_blank">Politique de confidentialité</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("next").addEventListener("click", async () => {
+  const firstNameEl = document.getElementById("first_name");
+  const emailEl = document.getElementById("email");
+  const phoneEl = document.getElementById("phone");
+  const consentTxEl = document.getElementById("consent_tx");
+  const consentMkEl = document.getElementById("consent_mk");
+
+  const first_name = firstNameEl.value.trim();
+  const email = emailEl.value.trim();
+  const phone = phoneEl.value.trim();
+
+  /* EMAIL OBLIGATOIRE */
+  if (!email) {
+    alert("Veuillez entrer votre adresse courriel.");
+    return;
+  }
+
+  /* CONSENTEMENT TRANSACTIONNEL OBLIGATOIRE */
+  if (!consentTxEl.checked) {
+    alert("Vous devez accepter les messages transactionnels pour continuer.");
+    return;
+  }
+
+  try {
+    await fetch("/q/api/patch/", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        step: 3,
+        lead: {
+          first_name: first_name || null,
+          email,
+          phone: phone || null
+        },
+        consent: {
+          transactional: true,
+          marketing: consentMkEl.checked
+        }
+      })
+    });
+
+    window.location.href = "/q/step/3/";
+  } catch (err) {
+    alert("Erreur lors de l’envoi. Veuillez réessayer.");
+    console.error(err);
+  }
+});
+</script>
+
+
+
+</body>
+</html>
