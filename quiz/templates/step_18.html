@@ -1,151 +1,321 @@
-{% load static %}
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<title>Félicitations</title>
+<meta charset="utf-8" />
+<title>Diagnostique corporatif : Résultat</title>
 
 <style>
 :root {
-  --bg:#020617;
-  --accent:#f97316;
-  --text:#e5e7eb;
-  --muted:#9ca3af;
+  --bg: #0b1220;
+  --text-main: #ffffff;
+  --text-muted: #b8c1d1;
+  --accent: #f97316;
+  --border-soft: rgba(255,255,255,0.10);
 }
 
-* { box-sizing:border-box; font-family:Inter,system-ui; }
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
 body {
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at top,#020617,#000);
-  color:var(--text);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-main);
 }
 
-.container { max-width:560px; width:100%; padding:24px; }
+.page { padding: 42px 36px; }
+.container { max-width: 820px; margin: 0 auto; }
 
-.logo {
-  text-align:center;
-  margin-bottom:28px;
-  animation:fadeDown .8s ease forwards;
-}
-.logo img { height:52px; }
-
-.card {
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
-  border-radius:20px;
-  padding:44px 36px;
-  text-align:center;
-  backdrop-filter:blur(14px);
-  animation:scaleIn .9s ease forwards;
-  box-shadow:
-    0 0 0 1px rgba(249,115,22,.35),
-    0 0 45px rgba(249,115,22,.45),
-    0 0 120px rgba(249,115,22,.25),
-    0 30px 80px rgba(0,0,0,.65);
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 36px;
 }
 
-h1 {
-  font-size:28px;
-  margin-bottom:12px;
+.brand { font-weight: 800; font-size: 20px; }
+.brand span { color: var(--accent); }
+
+.header-meta {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
-p {
-  font-size:15px;
-  line-height:1.6;
-  color:var(--muted);
-  margin-bottom:28px;
+.hero h1 { font-size: 32px; margin-bottom: 12px; }
+.hero p { font-size: 15px; color: var(--text-muted); max-width: 72ch; }
+.meta-line { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+
+.section { margin-top: 36px; }
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
 }
 
-/* glow divider */
-.divider {
-  width:60px;
-  height:3px;
-  margin:22px auto 30px;
-  background:linear-gradient(90deg,#f97316,#fb923c);
-  border-radius:999px;
-  box-shadow:0 0 20px rgba(249,115,22,.8);
+.item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-soft);
 }
 
-/* button */
-.btn {
-  display:inline-block;
-  padding:16px 28px;
-  border-radius:14px;
-  font-size:16px;
-  font-weight:800;
-  text-decoration:none;
-  color:#000;
-  background:linear-gradient(135deg,#f97316,#fb923c);
-  box-shadow:
-    0 10px 30px rgba(249,115,22,.45);
-  transition:all .25s ease;
+.item h3 { font-size: 16px; margin-bottom: 6px; }
+.item p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+.recommendation {
+  margin-top: 12px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.btn:hover {
-  transform:translateY(-2px);
-  box-shadow:
-    0 0 30px rgba(249,115,22,.8),
-    0 20px 50px rgba(249,115,22,.6);
+/* NEXT STEP */
+.next-step {
+  margin-top: 48px;
+  padding: 36px 32px;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.03)
+  );
+  border-radius: 18px;
+  text-align: center;
 }
 
-/* subtle pulse ring */
-.pulse {
-  position:absolute;
-  inset:-12px;
-  border-radius:inherit;
-  border:2px solid rgba(249,115,22,.4);
-  animation:pulse 2.2s ease-out infinite;
-  pointer-events:none;
+.next-step h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
 }
 
-/* animations */
-@keyframes scaleIn {
-  from { transform:scale(.92); opacity:0; }
-  to { transform:scale(1); opacity:1; }
+.next-step p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 72ch;
+  margin: 0 auto 22px;
 }
-@keyframes fadeDown {
-  from { opacity:0; transform:translateY(-10px); }
-  to { opacity:1; transform:translateY(0); }
+
+.next-step a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
 }
-@keyframes pulse {
-  0% { opacity:.6; transform:scale(.98); }
-  100% { opacity:0; transform:scale(1.05); }
+
+.footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: rgba(184,193,209,0.75);
+  text-align: center;
 }
 </style>
 </head>
 
 <body>
+<div class="page">
 <div class="container">
 
-  <div class="logo">
-    <img src="{% static 'images/logo-hustleup.png' %}">
+<!-- HEADER -->
+<div class="header">
+  <div class="brand">Hustle<span>Up</span></div>
+  <div class="header-meta">
+    Diagnostique corporatif<br>
+    {{ payload.lead.first_name }}<br>
+    {{ payload.created_at|date:"d F Y" }}
   </div>
+</div>
 
-  <div class="card">
-    <div class="pulse"></div>
-
-    <h1>Félicitations</h1>
-
-    <div class="divider"></div>
-
-    <p>
-      Vous avez complété l’ensemble du diagnostic.<br>
-      Vos réponses ont bien été enregistrées.
-    </p>
-
-    <p>
-      La prochaine étape vous permettra d’obtenir une lecture claire
-      de votre situation actuelle et des priorités à activer.
-    </p>
-
-    <a href="#" class="btn">Continuer</a>
-    <!-- tu remplaceras le lien plus tard -->
+<!-- HERO -->
+<div class="hero">
+  <h1>Félicitations, vous avez complété votre Diagnostique corporatif.</h1>
+  <p>
+    Ce Diagnostique offre une vue d’ensemble de la structure actuelle de votre organisation
+    et met en lumière les leviers prioritaires à activer pour renforcer la stabilité,
+    la performance et la clarté opérationnelle.
+  </p>
+  <div class="meta-line">
+    Répondant : {{ payload.lead.first_name }} •
+    Courriel : {{ payload.lead.email }} •
+    Score : {{ score }} / 10
   </div>
+</div>
 
+<!-- ANALYSE -->
+<div class="section">
+  <div class="section-title">Analyse détaillée par axe</div>
+
+  {% if payload.quiz.q1 == "NON" %}
+  <div class="item">
+    <h3>Opérations : Procédures clés</h3>
+    <p>
+      Lorsque les façons de faire ne sont pas documentées, la performance dépend fortement des individus.
+      Cela rend l’intégration plus longue, augmente les erreurs et complique la délégation.
+    </p>
+    <div class="recommendation">
+      Identifier les tâches critiques et les documenter sous forme de procédures claires,
+      accessibles et faciles à suivre afin de stabiliser les opérations et réduire la dépendance aux personnes clés.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q2 == "NON" %}
+  <div class="item">
+    <h3>Ressources humaines : Descriptions de poste</h3>
+    <p>
+      L’absence de descriptions de poste précises entraîne des attentes floues,
+      des zones grises dans les responsabilités et des frictions internes.
+    </p>
+    <div class="recommendation">
+      Définir clairement les rôles, responsabilités et attentes
+      pour chaque fonction à l’aide de descriptions de poste simples et structurées.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q3 == "NON" %}
+  <div class="item">
+    <h3>Finance : Prévision financière</h3>
+    <p>
+      Sans prévision financière claire, les décisions reposent principalement sur l’intuition.
+      Cela augmente les risques et limite la capacité d’anticipation.
+    </p>
+    <div class="recommendation">
+      Mettre en place une prévision financière simple et mise à jour régulièrement
+      afin d’anticiper les besoins et piloter l’entreprise avec plus de confiance.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q4 == "NON" %}
+  <div class="item">
+    <h3>Gestion et données : Base de données clients</h3>
+    <p>
+      Une base de données clients incomplète ou non tenue à jour entraîne une perte d’information,
+      des suivis manqués et une expérience client incohérente.
+    </p>
+    <div class="recommendation">
+      Centraliser les informations clients dans un seul système
+      et instaurer des règles simples pour assurer leur mise à jour régulière.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q5 == "NON" %}
+  <div class="item">
+    <h3>Marketing : Stratégie marketing</h3>
+    <p>
+      Sans stratégie marketing structurée, les actions sont souvent dispersées
+      et difficiles à mesurer, rendant les résultats imprévisibles.
+    </p>
+    <div class="recommendation">
+      Définir une stratégie marketing claire, alignée sur les objectifs de l’entreprise,
+      avec des canaux prioritaires et des messages cohérents.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q6 == "NON" %}
+  <div class="item">
+    <h3>Direction et alignement stratégique : Communication des objectifs</h3>
+    <p>
+      Lorsque les objectifs ne sont pas communiqués clairement et régulièrement,
+      les équipes avancent sans repères communs.
+    </p>
+    <div class="recommendation">
+      Clarifier les objectifs stratégiques et les communiquer
+      de façon simple, récurrente et accessible à l’ensemble de l’équipe.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q7 == "NON" %}
+  <div class="item">
+    <h3>Technologie : Maintenance des systèmes</h3>
+    <p>
+      Lorsque les systèmes ne sont pas entretenus de façon proactive,
+      les problèmes surviennent souvent au mauvais moment.
+    </p>
+    <div class="recommendation">
+      Mettre en place une routine de maintenance et de vérification
+      des outils technologiques afin d’assurer leur stabilité et leur sécurité.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q8 == "NON" %}
+  <div class="item">
+    <h3>Communication interne : Collaboration</h3>
+    <p>
+      Une communication interne mal structurée entraîne des malentendus,
+      des pertes d’information et une baisse de collaboration.
+    </p>
+    <div class="recommendation">
+      Clarifier les canaux de communication internes
+      et définir comment, quand et où les informations doivent circuler.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q9 == "NON" %}
+  <div class="item">
+    <h3>Développement : Partenariats stratégiques</h3>
+    <p>
+      Sans réflexion structurée sur les partenariats,
+      des opportunités de croissance peuvent être manquées ou mal exploitées.
+    </p>
+    <div class="recommendation">
+      Identifier des partenaires stratégiques alignés avec la vision de l’entreprise
+      et définir clairement les objectifs de collaboration.
+    </div>
+  </div>
+  {% endif %}
+
+  {% if payload.quiz.q10 == "NON" %}
+  <div class="item">
+    <h3>Veille : Évolution de l’industrie</h3>
+    <p>
+      Ne pas suivre les évolutions de son industrie expose l’entreprise
+      à des décisions dépassées et à une perte de compétitivité.
+    </p>
+    <div class="recommendation">
+      Mettre en place une veille simple mais régulière
+      afin de rester informé des tendances et innovations clés.
+    </div>
+  </div>
+  {% endif %}
+</div>
+<div class="next-step">
+  <h2>Votre diagnostic PDF</h2>
+  <p>
+    Vous pouvez télécharger une version PDF de ce diagnostic
+    pour le conserver ou le partager.
+  </p>
+  <a href="{% url 'download_report' %}" class="btn">
+    Télécharger le rapport PDF
+  </a>
+
+</div>
+<!-- NEXT STEP -->
+<div class="next-step">
+  <h2>Prochaine étape</h2>
+  <p>
+    Vous êtes sur la bonne voie.  
+    La prochaine étape est de vous entourer et d’accéder à des ressources concrètes
+    pour structurer votre croissance.
+  </p>
+  <a href="https://www.skool.com/hustle-up" target="_blank">
+    Rejoindre la communauté HustleUp
+  </a>
+</div>
+
+<div class="footer">
+  Document généré automatiquement • HustleUp
+</div>
+
+</div>
 </div>
 </body>
 </html>

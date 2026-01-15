@@ -6,7 +6,45 @@ from django.views.decorators.csrf import csrf_exempt
 
 from .models import QuizSubmission
 
+from django.http import HttpResponse
+from django.template.loader import render_to_string
+from weasyprint import HTML
+from django.conf import settings
+import os
+from datetime import date
+
+from pathlib import Path
+logo_path = Path(settings.BASE_DIR) / "static/images/logo-hustleup.png"
 COOKIE_NAME = "quiz_id"
+
+
+def download_report(request):
+    sub = get_submission(request)
+    if not sub:
+        return redirect("quiz_start")
+
+    payload = sub.payload
+    quiz = payload.get("quiz", {})
+    score = sum(1 for v in quiz.values() if v == "OUI")
+
+    html = render_to_string(
+        "pdf/report.html",
+        {
+            "payload": payload,
+            "score": score,
+            "today": date.today().strftime("%d %B %Y"),
+            "logo_path": logo_path.as_uri(),
+        }
+    )
+
+    pdf = HTML(string=html).write_pdf()
+
+    response = HttpResponse(pdf, content_type="application/pdf")
+    name = payload.get("lead", {}).get("first_name", "diagnostic")
+    response["Content-Disposition"] = (
+        f'attachment; filename="diagnostic-{name.lower()}.pdf"'
+    )
+    return response
 
 def deep_merge(a: dict, b: dict):
     out = dict(a or {})
@@ -70,8 +108,32 @@ def step(request, n: int):
     if not sub:
         return redirect("quiz_start")
 
-    # routing simple après qualif: si step "result" (ex: 7), template decide
-    return render(request, f"step_{n}.html", {"step": n, "payload": sub.payload})
+    payload = sub.payload or {}
+    quiz = payload.get("quiz", {})
+
+    # calcul du score : nombre de "OUI"
+    score = sum(1 for v in quiz.values() if v == "OUI")
+
+    # 🔍 DEBUG LOG
+    print("\n" + "=" * 60)
+    print(f"[QUIZ STEP {n}]")
+    print("Payload complet :")
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    print(f"Score : {score}")
+    print(f"Qualified : {payload.get('qualified')}")
+    print("=" * 60 + "\n")
+
+    return render(
+        request,
+        f"step_{n}.html",
+        {
+            "step": n,
+            "payload": payload,
+            "score": score,
+        }
+    )
+
+
 
 @csrf_exempt
 @require_http_methods(["PATCH", "POST"])

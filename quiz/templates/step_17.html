@@ -113,13 +113,21 @@ button {
     </div>
     <div class="progress-text">Question 10 sur 10</div>
 
-    <h1>Question placeholder</h1>
+    <h4>
+      Avez-vous des mécanismes en place pour rester informé des tendances,
+      innovations et changements importants dans votre industrie&nbsp;?
+    </h4>
 
     <div class="options">
-      <label class="option"><input type="radio" name="q" value="A"><span>Option A</span></label>
-      <label class="option"><input type="radio" name="q" value="B"><span>Option B</span></label>
-      <label class="option"><input type="radio" name="q" value="C"><span>Option C</span></label>
-      <label class="option"><input type="radio" name="q" value="D"><span>Option D</span></label>
+      <label class="option">
+        <input type="radio" name="q" value="OUI">
+        <span>Oui</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q" value="NON">
+        <span>Non</span>
+      </label>
     </div>
 
     <div class="footer">
@@ -144,7 +152,6 @@ document.getElementById("next").onclick = async () => {
     })
   });
 
-  /* NEXT STEP = results / summary (you decide later) */
   location.href="/q/step/18/";
 };
 </script>

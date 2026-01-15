@@ -6,5 +6,6 @@ urlpatterns = [
     path("step/<int:n>/", views.step, name="quiz_step"),
     path("api/patch/", views.api_patch, name="quiz_patch"),
     path("privacy/", views.privacy, name="privacy"),
+    path("report/pdf/", views.download_report, name="download_report"),
 
 ]

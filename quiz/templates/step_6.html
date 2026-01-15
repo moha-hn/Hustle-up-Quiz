@@ -219,7 +219,7 @@ document.getElementById("next").addEventListener("click", async () => {
     return;
   }
 
-  await fetch("/q/api/patch/", {
+  const res = await fetch("/q/api/patch/", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -228,9 +228,16 @@ document.getElementById("next").addEventListener("click", async () => {
     })
   });
 
-  window.location.href = "/q/step/7/";
+  const data = await res.json();
+
+  if (data.payload && data.payload.qualified) {
+    window.location.href = "/q/step/8/";
+  } else {
+    window.location.href = "/q/step/7/";
+  }
 });
 </script>
+
 
 </body>
 </html>

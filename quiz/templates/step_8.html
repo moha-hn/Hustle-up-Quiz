@@ -115,13 +115,22 @@ button {
     </div>
     <div class="progress-text">Question 1 sur 10</div>
 
-    <h1>Question placeholder</h1>
+    <h4>
+      Avez-vous actuellement des procédures écrites et accessibles
+      qui expliquent clairement comment chaque fonction clé de votre
+      entreprise doit travailler au quotidien&nbsp;?
+    </h4>
 
     <div class="options">
-      <label class="option"><input type="radio" name="q" value="A"><span>Option A</span></label>
-      <label class="option"><input type="radio" name="q" value="B"><span>Option B</span></label>
-      <label class="option"><input type="radio" name="q" value="C"><span>Option C</span></label>
-      <label class="option"><input type="radio" name="q" value="D"><span>Option D</span></label>
+      <label class="option">
+        <input type="radio" name="q" value="OUI">
+        <span>Oui</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q" value="NON">
+        <span>Non</span>
+      </label>
     </div>
 
     <div class="footer">
@@ -136,11 +145,16 @@ button {
 document.getElementById("next").onclick = async () => {
   const s = document.querySelector('input[name="q"]:checked');
   if (!s) return alert("Choisissez une option.");
+
   await fetch("/q/api/patch/", {
     method:"PATCH",
     headers:{ "Content-Type":"application/json" },
-    body: JSON.stringify({ step:9, quiz:{ q1:s.value } })
+    body: JSON.stringify({
+      step: 9,
+      quiz: { q1: s.value }
+    })
   });
+
   location.href="/q/step/9/";
 };
 </script>

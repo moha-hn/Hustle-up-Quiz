@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Diagnostic corporatif</title>
+
+<style>
+/* ================= PAGE ================= */
+@page {
+  size: A4;
+  margin: 60px 18mm 22mm;
+
+  @top-center {
+    content: element(pdf-header);
+  }
+}
+
+@page:first {
+  margin-top: 22mm;
+
+  @top-center {
+    content: none;
+  }
+}
+
+/* ================= BRAND ================= */
+:root {
+  --orange: #f97316;
+  --orange-soft: #fff2e8;
+  --black: #111111;
+  --gray: #6b7280;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--black);
+  font-size: 14px;
+  line-height: 1.6;
+  background: #ffffff;
+}
+
+/* ================= GLOBAL HEADER (PAGES 2+) ================= */
+.pdf-header {
+  position: running(pdf-header);
+  height: 42px;
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #111 0%, #f97316 100%);
+}
+
+.pdf-header img {
+  height: 22px;
+  float: right;
+}
+
+/* ================= COVER (PAGE 1 ONLY) ================= */
+.cover {
+  padding: 38px 36px 42px;
+  margin-bottom: 36px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #111111 0%, #111111 35%, #f97316 100%);
+  color: #ffffff;
+}
+
+.cover img {
+  height: 36px;
+  float: right;
+}
+
+.cover h1 {
+  font-size: 30px;
+  margin: 28px 0 12px;
+  font-weight: 700;
+}
+
+.cover p {
+  max-width: 520px;
+  font-size: 15px;
+  color: #f3f4f6;
+}
+
+.cover-meta {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title {
+  font-size: 20px;
+  margin: 42px 0 22px;
+  padding-left: 14px;
+  border-left: 5px solid var(--orange);
+}
+
+/* ================= CARDS ================= */
+.card {
+  page-break-inside: avoid;
+  break-inside: avoid;
+
+  margin-bottom: 26px;
+  padding: 22px 22px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0;
+  color: #374151;
+}
+
+/* ================= RECOMMENDATION ================= */
+.reco {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--orange);
+  background: var(--orange-soft);
+  border-radius: 8px;
+  font-style: italic;
+  color: #111827;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  margin-top: 50px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- COVER (PAGE 1) -->
+<div class="cover">
+  <img src="{{ logo_path }}" alt="HustleUp">
+
+  <h1>Diagnostic corporatif</h1>
+
+  <p>
+    Ce diagnostic offre une vue d’ensemble de la structure actuelle de votre organisation
+    et met en lumière les leviers prioritaires à activer pour renforcer la stabilité,
+    la performance et la clarté opérationnelle.
+  </p>
+
+  <div class="cover-meta">
+    Répondant : {{ payload.lead.first_name }} •
+    Courriel : {{ payload.lead.email }} •
+    Score : {{ score }} / 10
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="section-title">Analyse détaillée par axe</div>
+
+{% if payload.quiz.q1 == "NON" %}
+<div class="card">
+  <h3>Opérations : Procédures clés</h3>
+  <p>
+    Lorsque les façons de faire ne sont pas documentées, la performance dépend fortement
+    des individus. Cela rend l’intégration plus longue, augmente les erreurs et complique
+    la délégation.
+  </p>
+  <div class="reco">
+    Identifier les tâches critiques et les documenter sous forme de procédures claires,
+    accessibles et faciles à suivre afin de stabiliser les opérations et réduire la
+    dépendance aux personnes clés.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q2 == "NON" %}
+<div class="card">
+  <h3>Ressources humaines : Descriptions de poste</h3>
+  <p>
+    L’absence de descriptions de poste précises entraîne des attentes floues,
+    des zones grises dans les responsabilités et des frictions internes.
+  </p>
+  <div class="reco">
+    Définir clairement les rôles, responsabilités et attentes pour chaque fonction
+    à l’aide de descriptions de poste simples et structurées.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q3 == "NON" %}
+<div class="card">
+  <h3>Finance : Prévision financière</h3>
+  <p>
+    Sans prévision financière claire, les décisions reposent principalement sur l’intuition.
+    Cela augmente les risques et limite la capacité d’anticipation.
+  </p>
+  <div class="reco">
+    Mettre en place une prévision financière simple et mise à jour régulièrement afin
+    d’anticiper les besoins et piloter l’entreprise avec plus de confiance.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q4 == "NON" %}
+<div class="card">
+  <h3>Gestion et données : Base de données clients</h3>
+  <p>
+    Une base de données clients incomplète ou non tenue à jour entraîne une perte
+    d’information, des suivis manqués et une expérience client incohérente.
+  </p>
+  <div class="reco">
+    Centraliser les informations clients dans un seul système et instaurer des règles
+    simples pour assurer leur mise à jour régulière.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q5 == "NON" %}
+<div class="card">
+  <h3>Marketing : Stratégie marketing</h3>
+  <p>
+    Sans stratégie marketing structurée, les actions sont souvent dispersées et difficiles
+    à mesurer, rendant les résultats imprévisibles.
+  </p>
+  <div class="reco">
+    Définir une stratégie marketing claire, alignée sur les objectifs de l’entreprise,
+    avec des canaux prioritaires et des messages cohérents.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q6 == "NON" %}
+<div class="card">
+  <h3>Direction et alignement stratégique : Communication des objectifs</h3>
+  <p>
+    Lorsque les objectifs ne sont pas communiqués clairement et régulièrement,
+    les équipes avancent sans repères communs.
+  </p>
+  <div class="reco">
+    Clarifier les objectifs stratégiques et les communiquer de façon simple,
+    récurrente et accessible à l’ensemble de l’équipe.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q7 == "NON" %}
+<div class="card">
+  <h3>Technologie : Maintenance des systèmes</h3>
+  <p>
+    Lorsque les systèmes ne sont pas entretenus de façon proactive,
+    les problèmes surviennent souvent au mauvais moment.
+  </p>
+  <div class="reco">
+    Mettre en place une routine de maintenance et de vérification des outils
+    technologiques afin d’assurer leur stabilité et leur sécurité.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q8 == "NON" %}
+<div class="card">
+  <h3>Communication interne : Collaboration</h3>
+  <p>
+    Une communication interne mal structurée entraîne des malentendus,
+    des pertes d’information et une baisse de collaboration.
+  </p>
+  <div class="reco">
+    Clarifier les canaux de communication internes et définir comment,
+    quand et où les informations doivent circuler.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q9 == "NON" %}
+<div class="card">
+  <h3>Développement : Partenariats stratégiques</h3>
+  <p>
+    Sans réflexion structurée sur les partenariats, des opportunités de croissance
+    peuvent être manquées ou mal exploitées.
+  </p>
+  <div class="reco">
+    Identifier des partenaires stratégiques alignés avec la vision de l’entreprise
+    et définir clairement les objectifs de collaboration.
+  </div>
+</div>
+{% endif %}
+
+{% if payload.quiz.q10 == "NON" %}
+<div class="card">
+  <h3>Veille : Évolution de l’industrie</h3>
+  <p>
+    Ne pas suivre les évolutions de son industrie expose l’entreprise
+    à des décisions dépassées et à une perte de compétitivité.
+  </p>
+  <div class="reco">
+    Mettre en place une veille simple mais régulière afin de rester informé
+    des tendances et innovations clés.
+  </div>
+</div>
+{% endif %}
+
+
+</body>
+</html>
