@@ -12,10 +12,91 @@ from weasyprint import HTML
 from django.conf import settings
 import os
 from datetime import date
-
+from .models import QuizSubmission
 from pathlib import Path
+from django.utils.timezone import localtime
+
+
 logo_path = Path(settings.BASE_DIR) / "static/images/logo-hustleup.png"
 COOKIE_NAME = "quiz_id"
+
+
+
+
+QUIZ_COLUMNS = [
+    ("P5B", "q1"),
+    ("P6B", "q2"),
+    ("P3A", "q3"),
+    ("P2D", "q4"),
+    ("P4A", "q5"),
+    ("P1F", "q6"),
+    ("P7A", "q7"),
+    ("P8A", "q8"),
+    ("P10A", "q9"),
+    ("P9B", "q10"),
+]
+
+def admin_dashboard(request):
+    submissions = QuizSubmission.objects.all().order_by("-created_at")
+
+    rows = []
+    total = submissions.count()
+    qualified_count = 0
+
+    for sub in submissions:
+        payload = sub.payload or {}
+        quiz = payload.get("quiz", {}) or {}
+        lead = payload.get("lead", {}) or {}
+        qualification = payload.get("qualification", {}) or {}
+
+        qualified = bool(payload.get("qualified"))
+        if qualified:
+            qualified_count += 1
+
+        answers = []
+        score = 0
+
+        for code, key in QUIZ_COLUMNS:
+            raw = quiz.get(key)  # "OUI", "NON", None
+            if raw == "OUI":
+                status = "YES"
+                score += 1
+            elif raw == "NON":
+                status = "NO"
+            else:
+                status = "EMPTY"
+            answers.append({
+                "code": code,
+                "status": status,
+            })
+
+        rows.append({
+            "id": sub.id,
+            "created_at": localtime(sub.created_at).strftime("%Y-%m-%d %H:%M"),
+            "name": lead.get("first_name", "-"),
+            "email": lead.get("email", "-"),
+            "phone": lead.get("phone", "-"),
+            "qualified": qualified,
+            "role": qualification.get("role", "-"),
+            "team": qualification.get("team_size", "-"),
+            "revenue": qualification.get("revenue", "-"),
+            "score": score,
+            "answers": answers,
+        })
+
+    return render(
+        request,
+        "admin/dashboard.html",
+        {
+            "rows": rows,
+            "columns": [c[0] for c in QUIZ_COLUMNS],
+            "stats": {
+                "total": total,
+                "qualified": qualified_count,
+                "unqualified": total - qualified_count,
+            }
+        }
+    )
 
 
 def download_report(request):

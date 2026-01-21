@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard – Quiz HustleUp</title>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --bg-gradient: radial-gradient(circle at top, #1a2a44 0%, #0b1220 60%);
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: #b8c1d1;
+      --accent: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #ffda61;
+    }
+
+    *{
+      box-sizing:border-box;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body{
+      margin:0;
+      padding:28px;
+      background: var(--bg-gradient);
+      color: var(--text);
+    }
+
+    h1{
+      margin:0 0 16px;
+      font-size:26px;
+    }
+
+    /* ====== TOP CONTROLS ====== */
+    .controls{
+      display:grid;
+      grid-template-columns: 1.4fr .8fr auto auto;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .input, select, .btn{
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--text);
+      font-size:14px;
+    }
+
+    .btn{
+      cursor:pointer;
+      background: var(--accent);
+      color:#000;
+      font-weight:800;
+      border:none;
+    }
+
+    .btn.secondary{
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border:1px solid var(--border);
+      font-weight:700;
+    }
+
+    /* ====== KPIS ====== */
+    .kpis{
+      display:flex;
+      gap:10px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
+    .kpi{
+      background: rgba(255,255,255,0.08);
+      border:1px solid var(--border);
+      padding:10px 14px;
+      border-radius:14px;
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    .kpi strong{ color: var(--text); }
+
+    /* ====== TABLE ====== */
+    .table-wrap{
+      background: var(--card);
+      border-radius:18px;
+      border:1px solid var(--border);
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1200px;
+    }
+
+    thead th{
+      position:sticky;
+      top:0;
+      background:#0b1220;
+      color: var(--muted);
+      text-transform:uppercase;
+      font-size:12px;
+      letter-spacing:.08em;
+      padding:14px 12px;
+      border-bottom:1px solid var(--border);
+      text-align:center;
+    }
+
+    th.sticky, td.sticky{
+      position:sticky;
+      left:0;
+      background:#0b1220;
+      z-index:5;
+      min-width:320px;
+      text-align:left;
+      border-right:1px solid var(--border);
+    }
+
+    tbody td{
+      padding:14px 12px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+      font-size:14px;
+    }
+
+    tr.unqualified{
+      opacity:.45;
+    }
+
+    /* ====== PROSPECT CELL ====== */
+    .name{
+      font-weight:900;
+      font-size:15px;
+    }
+
+    .meta{
+      font-size:12px;
+      color: var(--muted);
+      margin-top:2px;
+    }
+
+    .badge{
+      display:inline-block;
+      margin-left:8px;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      background: rgba(249,115,22,0.25);
+      color: var(--accent);
+    }
+
+    .date{
+      font-size:11px;
+      color: var(--muted);
+      margin-left:8px;
+    }
+
+    /* ====== DOTS ====== */
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      margin:auto;
+    }
+
+    .dot.yes{
+      background: var(--green);
+      box-shadow: 0 0 14px rgba(34,197,94,0.7);
+    }
+
+    .dot.no{
+      background: var(--red);
+      box-shadow: 0 0 14px rgba(239,68,68,0.7);
+    }
+    .dot.empty{
+      background: var(--yellow);
+      box-shadow: 0 0 14px rgba(255, 241, 49, 0.747);
+    }
+
+
+    /* ====== DETAIL ROW ====== */
+    tr.detail td{
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size:13px;
+    }
+
+    .detail-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(160px,1fr));
+      gap:10px;
+    }
+
+    .detail-card{
+      background: rgba(0,0,0,0.25);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+    }
+
+    .detail-card .k{
+      font-size:11px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color: var(--muted);
+    }
+
+    .detail-card .v{
+      margin-top:4px;
+      font-weight:800;
+      color: var(--text);
+    }
+    .legend {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .legend-dot.yes {
+        background: var(--green);
+        box-shadow: 0 0 8px rgba(34,197,94,0.6);
+        }
+
+    .legend-dot.no {
+        background: var(--red);
+        box-shadow: 0 0 8px rgba(239,68,68,0.6);
+        }
+
+    .legend-dot.empty {
+        background: #facc15; /* jaune */
+        box-shadow: 0 0 8px rgba(250,204,21,0.6);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>Dashboard – Diagnostics Quiz</h1>
+<div class="legend">
+  <div class="legend-item">
+    <span class="legend-dot yes"></span>
+    <span>OUI  le client a répondu positivement à la procédure</span>
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-dot no"></span>
+    <span>NON  la procédure n’est pas en place</span>
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-dot empty"></span>
+    <span>Non complété  la question n’a pas été répondue</span>
+  </div>
+</div>
+
+<div class="controls">
+  <input id="search" class="input" placeholder="Rechercher : prénom, email, téléphone…" />
+  <select id="filterStatus">
+    <option value="all">Tous</option>
+    <option value="qualified">Qualifiés</option>
+    <option value="unqualified">Non qualifiés</option>
+  </select>
+  <button id="toggleDetails" class="btn secondary">Masquer détails</button>
+  <button id="exportCsv" class="btn">Exporter CSV</button>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><strong id="kpiTotal">0</strong> total</div>
+  <div class="kpi"><strong id="kpiQualified">0</strong> qualifiés</div>
+  <div class="kpi"><strong id="kpiUnqualified">0</strong> non qualifiés</div>
+  <div class="kpi"><strong id="kpiVisible">0</strong> affichés</div>
+</div>
+
+<div class="table-wrap">
+<table id="table">
+  <thead>
+    <tr>
+      <th class="sticky">Prospect</th>
+      {% for c in columns %}
+        <th>{{ c }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+
+  <tbody id="tbody">
+  {% for row in rows %}
+    <!-- MAIN ROW -->
+    <tr class="main {% if not row.qualified %}unqualified{% endif %}"
+        data-name="{{ row.name|lower }}"
+        data-email="{{ row.email|lower }}"
+        data-phone="{{ row.phone|lower }}"
+        data-qualified="{{ row.qualified|yesno:'1,0' }}">
+      <td class="sticky">
+        <div class="name">
+          {{ row.name }}
+          {% if row.qualified %}
+            <span class="badge">Qualifié</span>
+          {% endif %}
+          <span class="date">{{ row.created_at }}</span>
+        </div>
+        <div class="meta">{{ row.email }} · {{ row.phone }}</div>
+      </td>
+
+      {% for cell in row.answers %}
+        <td>
+            {% if row.qualified %}
+                {% if cell.status == "YES" %}
+                    <div class="dot yes"></div>
+                {% elif cell.status == "NO" %}
+                    <div class="dot no"></div>
+                {% else %}
+                    <div class="dot empty"></div>
+                {% endif %}
+                
+            {% endif %}
+        </td>
+      {% endfor %}
+    </tr>
+
+    <!-- DETAIL ROW -->
+    <tr class="detail {% if not row.qualified %}unqualified{% endif %}">
+      <td class="sticky" colspan="{{ columns|length|add:1 }}">
+        <div class="detail-grid">
+          <div class="detail-card"><div class="k">Rôle</div><div class="v">{{ row.role }}</div></div>
+          <div class="detail-card"><div class="k">Taille équipe</div><div class="v">{{ row.team }}</div></div>
+          <div class="detail-card"><div class="k">Revenu</div><div class="v">{{ row.revenue }}</div></div>
+        </div>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<script>
+(() => {
+  const search = document.getElementById("search");
+  const filterStatus = document.getElementById("filterStatus");
+  const toggleDetails = document.getElementById("toggleDetails");
+  const exportCsv = document.getElementById("exportCsv");
+  const tbody = document.getElementById("tbody");
+
+  let detailsVisible = true;
+
+  function getPairs(){
+    const mains = [...tbody.querySelectorAll("tr.main")];
+    return mains.map(m => [m, m.nextElementSibling]);
+  }
+
+  function applyFilters(){
+    const q = search.value.toLowerCase();
+    const status = filterStatus.value;
+
+    let total = 0, qualified = 0, visible = 0;
+
+    for (const [main, detail] of getPairs()){
+      total++;
+      const isQ = main.dataset.qualified === "1";
+      if (isQ) qualified++;
+
+      const matchSearch =
+        main.dataset.name.includes(q) ||
+        main.dataset.email.includes(q) ||
+        main.dataset.phone.includes(q);
+
+      const matchStatus =
+        status === "all" ||
+        (status === "qualified" && isQ) ||
+        (status === "unqualified" && !isQ);
+
+      const show = matchSearch && matchStatus;
+
+      main.style.display = show ? "" : "none";
+      detail.style.display = show && detailsVisible ? "" : "none";
+
+      if (show) visible++;
+    }
+
+    document.getElementById("kpiTotal").textContent = total;
+    document.getElementById("kpiQualified").textContent = qualified;
+    document.getElementById("kpiUnqualified").textContent = total - qualified;
+    document.getElementById("kpiVisible").textContent = visible;
+  }
+
+  toggleDetails.onclick = () => {
+    detailsVisible = !detailsVisible;
+    toggleDetails.textContent = detailsVisible ? "Masquer détails" : "Afficher détails";
+    applyFilters();
+  };
+
+  search.oninput = filterStatus.onchange = applyFilters;
+
+  exportCsv.onclick = () => {
+    let rows = [["Nom","Email","Téléphone","Qualifié","Date"]];
+    for (const [main] of getPairs()){
+      if (main.style.display === "none") continue;
+      rows.push([
+        main.querySelector(".name").innerText,
+        main.dataset.email,
+        main.dataset.phone,
+        main.dataset.qualified === "1" ? "OUI" : "NON",
+        main.querySelector(".date").innerText
+      ]);
+    }
+    const csv = rows.map(r => r.map(v => `"${v}"`).join(",")).join("\n");
+    const blob = new Blob([csv], {type:"text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "quiz_dashboard.csv";
+    a.click();
+  };
+
+  applyFilters();
+})();
+</script>
+
+</body>
+</html>
